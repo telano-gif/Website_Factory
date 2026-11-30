@@ -76,7 +76,7 @@ Five routes, no more. This is a static site with no server routes.
      - one-line lede
      - the **area search field**, inline: input plus pill button "Check". It submits to `/coverage?q=`.
      - a text link below it: "Already a fibertimer? Top up on fibertime.app ↗"
-   - **Right column: the "strand portrait".** One photograph cut into 5 vertical slices of uneven width, separated by 6–10px strands in cyan, yellow and paper.
+   - **Right column: the "strand portrait".** One photograph in 3 vertical slices (fibertime's own pre-sliced photography; gap positions in IMAGERY.md), separated by strands in yellow and cyan.
      - On load the strands draw top to bottom (the CONNECT gesture, §8). The slices then settle with a 1–2% vertical offset each.
      - A circular **"R5 · 1 day" seal** overlaps the bottom-left slice. It is a reinterpretation of fibertime's R5 roundel: navy/yellow, with type set on a circle path.
 2. **"Days, not data"** (paper).
@@ -87,7 +87,7 @@ Five routes, no more. This is a static site with no server routes.
    - A horizontal **strand sequence** (§6.2) with 4 stations: Sign up → Installed free → Top up → Activate.
    - Under station 3–4, the **money model diagram** (§6.3): voucher → balance → product → activate. This is the fix for the top support issue.
 4. **"In every home"** (navy, asymmetric).
-   - A large photo (router in a real home context) bleeds off the left edge.
+   - A large line illustration bleeds off the left edge: an abstract router and battery joined by a strand, in the pictogram style. Per IMAGERY.md, there is no authentic photo, so it must not imitate a real product.
    - **Right: three big figures** in a vertical stack, display numerals with mono captions:
      - `R0` installation, router and UPS
      - `up to 6h` online in a power cut
@@ -331,11 +331,11 @@ There is one vocabulary, in `lib/motion.ts` and CSS custom properties. It uses C
 
 | Role | Where | Brief |
 |---|---|---|
-| **Strand portrait** | Home hero; About masthead (variant crop) | One person at home and online: phone or laptop, daylight, real interior, joyful but natural. A vertical composition that survives 5-slice cutting. fibertime's own photography preferred. |
-| **Home context** | Home "In every home" | The router/UPS in a lived-in home; detail plus environment. |
+| **Strand portrait** | Home hero; About masthead (variant crop) | One person at home and online: phone or laptop, daylight, real interior, joyful but natural. A vertical composition. **Resolved:** fibertime's pre-sliced 3-panel photography (IMAGERY.md `img-hero`, `img-about`). |
+| **Home context** | Home "In every home" | **Resolved:** a project-drawn SVG illustration instead of a photo (IMAGERY.md `ill-home`). |
 | **Community** (optional) | How it works masthead | A street or info desk with a fibertime presence (reps, branded hats). Only fibertime's own imagery. Stock must never pose as fibertime customers. |
 | **Story posters** | Home "Real fibertimers" | fibertime's YouTube thumbnails (their content, via the facade). |
-| **Leadership portraits** (optional) | About | fibertime's published portraits, only if Imagery approves the source and usage. |
+| **Leadership portraits** (optional) | About | **Resolved:** not used; typographic list. |
 
 **Treatment:**
 - Photos sit full colour on navy, with no colour overlays or duotone over faces.
@@ -419,7 +419,7 @@ There is one vocabulary, in `lib/motion.ts` and CSS custom properties. It uses C
 - Static rendering for all routes; no API routes; no form submission anywhere.
 - Dependencies: `next`, `react`, `react-dom`, `tailwindcss` only. No icon library: the line pictograms are inline SVG.
 
-**Repository:** an independent repo (e.g. `telano-gif/fibertime-concept`), per the factory. Created at Build; the owner confirms the name. Until then the build lives in `projects/Fibertime/site/`, so the factory branch holds it.
+**Repository:** an independent **private** repo (e.g. `telano-gif/fibertime-concept`), per the factory. Created at the start of Build; the owner confirms the name. The site code and fibertime assets never go into the public factory repo (IMAGERY.md, decision 5).
 
 **Content files:**
 - `content/products.ts` (prices)
