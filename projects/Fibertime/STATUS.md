@@ -18,9 +18,10 @@ UPDATED: 2026-11-30
 - [ ] Deployment verified (only if approved)
 
 ## Build
-- Site repository (private): https://github.com/telano-gif/fibertime-concept (`main`, commit edb6e5f). Local: `~/Projects/fibertime-concept`.
+- Site repository (private): https://github.com/telano-gif/fibertime-concept (`main`, commit 733774e). Local: `~/Projects/fibertime-concept`.
 - Stack: Next.js 16 App Router, Tailwind v4, no other runtime dependencies. All routes static.
 - Checks: tsc, eslint and next build pass. Rendered inspection at 1440 and 390 on all routes.
+- Creative-director review (REVIEW_PROMPT) done 2026-11-30. 8 fixes, then re-verified: 4 widths × 5 routes with no console errors and no overflow. Details are in the site README. This was a build change, so QA must run on commit 733774e or later.
 - Deviations and known limitations for QA: see the README "Build record" in the site repo. Main items: the JS budget is above the spec's 90 KB (framework floor about 116 KB), and LCP must be re-measured with Lighthouse.
 
 ## Open owner confirmations (non-blocking)
