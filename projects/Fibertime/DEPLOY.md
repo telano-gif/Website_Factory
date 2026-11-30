@@ -49,3 +49,18 @@ On 2026-11-30 the owner asked to "create a new project called Fibertime and depl
   - a custom domain, if any;
   - connecting GitHub → Vercel;
   - accepting QA U1 (mobile LCP) and U2 (JS budget).
+
+---
+
+## v2 preview (2026-11-30)
+
+| Item | Value |
+|---|---|
+| Repository / commit | `telano-gif/fibertime-concept` @ `3446f8f` (QA v2 build) |
+| Vercel | `capital-craft` / `fibertime`, **preview** (target: preview, status: Ready) |
+| **Preview URL** | **https://fibertime-5gfwpvvcr-capital-craft.vercel.app** (Vercel sign-in with CapitalCraft team access) |
+| Verification (`vercel curl`) | `/`, `/coverage`, `/coverage?q=Kayamandi`, `/how-it-works`, `/help`, `/about`, `/robots.txt` and `/opengraph-image` return 200; an unknown path returns 404. `X-Robots-Tag: noindex, nofollow` is present. The v2 content is in the served HTML (headline, concept notice, geoBoundaries credit, circuit, power-cut illustration). |
+| Earlier previews | v1 `fibertime-bmgu57i3u…` and the first v2 `fibertime-6fkxgioj6…` remain as history. |
+| Production | **Not deployed.** The aliases `fibertime-sigma.vercel.app` and `fibertime-capital-craft.vercel.app` still point at the empty first deployment (404 only). |
+
+State: preview deployed and verified at the HTTP level. `DEPLOYED` is not set; production needs owner approval.

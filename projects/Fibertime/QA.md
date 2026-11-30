@@ -163,3 +163,77 @@ Full list in the site repo README.
 - acceptance of U1 and U2.
 
 Deploy consumes `telano-gif/fibertime-concept` @ `703fb4d` and this file.
+
+---
+
+# QA — v2 "Light, delivered" (2026-11-30)
+
+**Build under test:** `telano-gif/fibertime-concept` @ `3446f8f` (production build), against DESIGN_SPEC Part A and the IMAGERY/CONTENT v2 addenda. The v1 results above apply to v1 only.
+
+## Checks
+
+| Area | Result |
+|---|---|
+| Type / lint / build | Pass. All routes static. |
+| Routes, links, anchors | 200 on all routes and 404 on unknown; 0 broken internal links or anchors; all external links 200. |
+| Semantics | One h1 per page; no heading-level skips (after fix V2-4); 0 unnamed controls; 0 images without alt. |
+| Console / overflow | 0 errors; no horizontal overflow at 1440 / 1024 / 768 / 390 on all routes. |
+| Interaction | **30/30 pass**: v1 suite plus the v2 instruments (activation circuit, power-cut toggle, map province zoom, area card with derived province and city, Booysen Park "unconfirmed"). |
+| Layout shift | ≤ 0.0014 on every route under a mobile viewport and 4× CPU throttle. Lighthouse CLS is 0–0.001. |
+| Anchor links | `/how-it-works#power` lands correctly (76px, below the sticky header). |
+| Reduced motion / no JS | Nothing starts hidden. The canvas draws one static frame; packets, pings and sweeps are off. |
+
+## Lighthouse 13.6 (mobile simulated slow 4G; desktop preset)
+
+The machine was measurably slower this session: v1's own Home and Help scored 80 and 92 against 85–94 earlier. A **v1 baseline was built from git and measured in the same session** for comparison.
+
+| Route | Perf mobile | Perf desktop | A11y | Best pr. | SEO* | LCP | CLS | TBT |
+|---|---|---|---|---|---|---|---|---|
+| `/` | 79 (v1 same session: 80) | 95 | 100 | 100 | 66 | 3.5 s | 0 | 450 ms |
+| `/how-it-works` | 68–94 (noisy) | 99 | 100 | 100 | 66 | 3.1–3.6 s | 0.001 | — |
+| `/coverage` | 79–99 | 86–100 | 100 | 100 | 66 | 0.9–1.2 s | 0 | — |
+| `/help` | 86 (v1 same session: 92) | 100 | 100 | 100 | 66 | 0.8 s | 0 | — |
+| `/about` | 72–95 | 98 | 100 | 100 | 66 | 2.9–3.4 s | 0.001 | — |
+
+\*SEO is 66 only because the site is deliberately `noindex`.
+
+## Defects found and fixed (Build → QA loop)
+
+| # | Severity | Defect | Fix |
+|---|---|---|---|
+| V2-1 | HIGH | Fibre field drew over the hero/closing copy and hurt legibility (mobile worst). | Masks keep the light field out from behind the text. |
+| V2-2 | HIGH | Layout shift 0.13–0.43. Causes: the mono font swap re-wrapped the map's status line, and glows positioned as % of section height moved when fonts loaded. | Map status line stacked on mobile; the glows became one background layer per section (backgrounds can't shift). Now about 0. |
+| V2-3 | HIGH | Main-thread cost on Home (TBT up to 1.6 s in this session). Causes: glow "breathing" under the grain blend repainted whole sections; idle animations off-screen; 43 idle map pings. | Static glows; `content-visibility:auto` on Home sections below the hero; canvas at 30fps with fewer segments, started after load and idle; only the selected beacon pings. Home now matches v1. |
+| V2-4 | MEDIUM | Coverage area card was an h3 directly under the h1. | Card heading is h2 on /coverage and h3 inside Home's section. |
+| V2-5 | MEDIUM | "up to" was split from 6h/100Mbps in the stat tiles (CONTENT rule). | "up to" is rendered with the value. |
+| V2-6 | MEDIUM | `content-visibility` on anchor pages made `#power` land 445px off. | Scoped to Home and the closing band only. |
+| V2-7 | LOW | Map chips were 40px tall (< 44px touch target). | 44px. |
+| V2-8 | LOW | Dev server served stale CSS after transient module errors (tooling, not a site defect). | Restarted the dev server; verified on production builds. |
+
+## Fidelity
+
+- **Design:** DESIGN_SPEC Part A is implemented:
+  - fibre-field hero;
+  - lit portrait frames;
+  - light-swept headlines;
+  - glows and grain;
+  - light route;
+  - activation circuit;
+  - power-cut illustration;
+  - Day Strip instrument;
+  - province map with zoom, beacons, border light and glare, and area cards;
+  - light-horizon closing band;
+  - v2 inner pages.
+- **Content:**
+  - v2 strings match the CONTENT v2 addendum.
+  - Every derived map field is labelled as derived from fibertime's pins. Booysen Park is flagged.
+  - Province count from the pins is 7, matching fibertime's own claim.
+  - No new factual claims were added.
+
+## Remaining (non-blocking)
+
+- Mobile LCP is about 3.5 s under simulated slow 4G (same as v1; unchanged image weight).
+- Lighthouse variance on this machine is high. Field data would settle the real figures.
+- Not tested: physical iOS/Android devices, Firefox, Safari, screen readers.
+
+**Gate: `QA_COMPLETE (v2)`.** No BLOCKER; every HIGH is fixed and re-verified. Deployment to production still needs owner approval.

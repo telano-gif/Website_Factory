@@ -1,17 +1,16 @@
 PROJECT: Fibertime speculative redesign
 STAGE: DEPLOY
 STATE: BLOCKED
-LAST_COMPLETED: QA (v2, partial)
+LAST_COMPLETED: QA (v2)
 NEXT_STAGE: DEPLOY
-BLOCKERS: owner review of v2 preview https://fibertime-6fkxgioj6-capital-craft.vercel.app
+BLOCKERS: owner review of v2 preview https://fibertime-5gfwpvvcr-capital-craft.vercel.app; production not approved
 UPDATED: 2026-11-30
 
 ## v2 redesign (owner-directed, 2026-11-30)
 - Owner judged v1 "very basic" and asked for a futuristic, alive, premium redesign and a Sakhisizwe-style map.
 - DESIGN_SPEC Part A (v2), IMAGERY v2 and CONTENT v2 are complete.
-- v2 is built at site commit 4ddcad0 and deployed as a preview: https://fibertime-6fkxgioj6-capital-craft.vercel.app
-- v2 QA results: 30/30 interaction tests pass; no console errors or overflow at 4 widths; Lighthouse accessibility and best practices 100, desktop performance 100, mobile performance 93–100.
-- Still to do: re-measure layout shift after the glow-layer fix; QA.md and DEPLOY.md are not yet updated for v2.
+- v2 is built and QA-complete at site commit 3446f8f (`QA.md`, v2 section: 30/30 interaction tests, layout shift about 0, accessibility 100; Home performance matches v1 in the same session).
+- Latest v2 preview: https://fibertime-5gfwpvvcr-capital-craft.vercel.app (`DEPLOY.md`).
 
 ## Checklist
 - [x] Reference URLs supplied (verified 2026-11-30)
