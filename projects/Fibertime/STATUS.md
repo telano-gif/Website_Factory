@@ -1,10 +1,15 @@
 PROJECT: Fibertime speculative redesign
-STAGE: DEPLOY
-STATE: BLOCKED
-LAST_COMPLETED: QA
-NEXT_STAGE: DEPLOY
-BLOCKERS: owner review of preview; production release not yet approved (QA U1, U2 to accept)
+STAGE: BUILD
+STATE: IN_PROGRESS
+LAST_COMPLETED: CONTENT (v2)
+NEXT_STAGE: BUILD
+BLOCKERS: none
 UPDATED: 2026-11-30
+
+## v2 redesign (owner-directed, 2026-11-30)
+- Owner judged v1 "very basic" and asked for a futuristic, alive, premium redesign and a Sakhisizwe-style map.
+- DESIGN_SPEC Part A (v2), IMAGERY v2 and CONTENT v2 are complete.
+- BUILD, QA and DEPLOY are invalidated and must be re-run. The v1 preview remains as history.
 
 ## Checklist
 - [x] Reference URLs supplied (verified 2026-11-30)

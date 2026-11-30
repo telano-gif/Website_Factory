@@ -1,5 +1,156 @@
 # Design Spec — fibertime™ speculative redesign
 
+> **v2 (2026-11-30, owner-directed redesign).** Part A below supersedes the v1 *visual layer*:
+> - concept expression
+> - colour use
+> - motion
+> - hero
+> - diagrams
+> - map
+>
+> v1 §2 (audience), §3 (architecture and copy slots), §4 (type families), §6.1–6.6 (component logic), §10–11 (responsive, a11y and performance rules) and the factual constraints stay in force unless Part A overrides them.
+
+## Part A — v2 design audit and direction: "Light, delivered"
+
+### A1. Owner feedback (verbatim intent)
+
+- The site is "very basic". Nothing shouts premium.
+- No visual animations, no diagrams.
+- The brand colouring needs to pop.
+- It must feel alive and futuristic: cables in the background, different lighting, what makes an ISP unique.
+- fibertime's uniqueness: **bringing the technological advantage to people in informal settlements** in South Africa.
+- A **Sakhisizwe-style map**: every community plotted, with more information on each place.
+- Visitors must leave thinking **"this company is from the future."**
+
+### A2. Audit of the v1 build (what fails the brief)
+
+| # | Finding | Severity |
+|---|---|---|
+| 1 | The concept ("strands") is stated but barely *felt*: two coloured bars on a photo and a stripe edge. It does not read as technology. | High |
+| 2 | Flat lighting. Every section is a single flat fill (navy or paper), with no depth, glow, atmosphere or light source. ISPs sell an invisible product, and the site never shows it. | High |
+| 3 | Brand colour is under-used. Cyan and yellow appear as thin accents; the high-energy brand is muted into a corporate navy/paper scheme. | High |
+| 4 | Motion is limited to fade-ups and line draws. Nothing is alive at rest; nothing responds to the visitor. | High |
+| 5 | The diagrams are static icon rows (steps, money model). Nothing *demonstrates* the product: light travelling into a home, power cuts, devices connecting. | High |
+| 6 | The map is a flat silhouette with dots: no provinces, no place detail, no sense of a network. | High |
+| 7 | The paper sections dominate (≈40%). The site feels like a brochure, not a technology brand. | Medium |
+| 8 | Proof and the future angle are absent: the story of "world-class tech in the township" is told only in one About line. | Medium |
+
+### A3. Concept: "Light, delivered"
+
+Fibre carries the internet as **light**. fibertime runs that light into homes the industry skipped, so the site is built around one image: **pulses of light travelling down glowing fibre, arriving in township homes.**
+- Light is the brand's "material". Cyan is the fibre glow; yellow is the power and the energy of the people.
+- **Positioning line** (Content): technology from the future, delivered to township homes today. The future is not *for* someone else.
+- **Tone:** night-time city, but warm. The light comes *home*; it is never cold sci-fi.
+- **Guardrail:** people stay real, in full colour. Light frames and outlines them but never covers faces. No stereotypes.
+
+### A4. Visual system changes
+
+**Canvas**
+- Dark-first. A new deep canvas `night` #030B1C sits under navy #062043.
+- Light sections are reduced to about 20% and used for reading-heavy content (prices, FAQ, team).
+- Every dark section has a **light source**: radial glows in cyan or yellow placed off-axis, plus a 3% film-grain noise for depth.
+
+**Colour energy**
+- **Cyan** becomes emissive: text glow on key numerals, cyan-to-white gradients on light pulses, and `box-shadow` glow on active elements.
+- **Yellow** remains the CTA and "power" colour.
+- A single **light gradient** (cyan → white → yellow) is reserved for pulses and highlighted words.
+- Contrast rules from v1 §5 still apply to all text. Glow is decoration on top of AA-passing colours.
+
+**Type**
+- Same families.
+- Hero display goes larger, with a **light sweep** across the key line (a CSS gradient clipped to text, animated once on load and then on hover).
+- Mono **HUD labels** with brackets and coordinates, e.g. `[ 01 ]` and `33.92°S 18.42°E`.
+
+**Surfaces**
+- "Instrument panels": dark glass panels (navy 70% plus a 1px cyan hairline at 20%, plus an inner highlight).
+- Used **only** for interactive instruments (Day Strip, map card, simulators). They are never decorative cards.
+
+### A5. Signature components (new)
+
+1. **Fibre field (hero background)**
+   - A full-bleed `<canvas>` with about 18 bundled fibre cables (bezier curves) sweeping from the edge of the screen towards the hero photo.
+   - Light pulses (additive glow) travel along them; some arrive at the photo frame, which glows on arrival.
+   - The cables respond to the pointer with a slight parallax and bend.
+   - Performance rules:
+     - DPR capped at 1.5;
+     - paused when off-screen or when the tab is hidden;
+     - one static frame under reduced motion;
+     - no library, under 6 KB.
+2. **Photo "plug-in" frame**
+   - The hero photo sits in a lit frame.
+   - The strand gaps (IMAGERY) become **lit fibres**: a cyan and a yellow vertical light, with pulses running down them.
+   - A corner HUD reads `[ LIVE ] KAYAMANDI → 43 TOWNSHIPS`, built only from the published 43-area count.
+3. **Light route diagram** (Home §3, replaces the static strand sequence)
+   - An SVG network: **Internet → fibre into the township → your street → your home (router + UPS) → your devices**.
+   - Light packets travel the route continuously; stations light up as the visitor scrolls (scroll-linked, native scroll).
+   - Each station has a one-line caption (Content).
+   - It shows how fibre works and does not depict fibertime's actual network topology; captions avoid any network claims.
+4. **Day Strip v2**
+   - Cells become **light segments**: the chosen days fill with a travelling light, and the price counter rolls.
+   - It lives in an instrument panel on a dark section.
+5. **Activation circuit** (replaces the static money model)
+   - Voucher → Balance → Product → Activate as a circuit with a **switch**.
+   - Pressing "Activate" (a real button) sends current through the circuit, and the house and devices light up with "You're online".
+   - It teaches the model by doing.
+6. **Power-cut simulator** (Home §4)
+   - A toggle labelled "Simulate a power cut".
+   - The street goes dark and the router stays lit on UPS, while a mono readout shows `UPS · up to 6h`.
+   - It is a demonstration only; copy says "illustration".
+7. **Community map** (Sakhisizwe-style; Home teaser and full on /coverage)
+   - SA's **9 provinces** from geoBoundaries (CC BY 3.0 IGO; attribution in the footer). Provinces with fibertime areas glow.
+   - **43 beacons** (pulsing nodes) and a slow light trace around the national border. Clusters split into individual nodes when zoomed.
+   - **Select** (from a node, the search or the list):
+     - the map **zooms smoothly** to the province (viewBox transition);
+     - the node pings;
+     - an **info card** slides in with: name, status "Live", province, nearest major city with distance, coordinates (HUD), "fibre reaches streets in stages", and the WhatsApp register CTA.
+   - Province chips filter the list.
+   - Province and city are **derived from fibertime's published pin**, and the card says so. Conflicting pins (Booysen Park, Saulsville) show "Location as published — unconfirmed" with no province.
+8. **Ambient life**
+   - A pointer **spotlight** on dark sections (desktop only).
+   - **Magnetic** primary buttons with a glow.
+   - Section headings reveal with a **light wipe**: a clip-path with a glowing leading edge.
+   - The closing band becomes a **"light horizon"**: cables converging into a glow, with the CTA.
+
+### A6. Motion rules (v2)
+
+- **Vocabulary:** CONNECT, LIGHT and SETTLE, plus **PULSE** (light travelling along a path) and **SWEEP** (light across text or surfaces).
+- **PULSE runs at rest.** This is the "alive" requirement, so it is held to three rules:
+  - GPU-cheap: canvas, or SVG `stroke-dashoffset` / `offset-path`;
+  - paused off-screen;
+  - stopped under `prefers-reduced-motion`, which shows a static, lit frame.
+- No scroll-jacking; scroll-linked effects use native scroll position only.
+- **Budgets:**
+  - total project JS for effects ≤ 25 KB gzipped;
+  - no WebGL or 3D libraries;
+  - CLS stays 0, and mobile Lighthouse performance should not drop below 85;
+  - the mobile hero uses a lighter canvas (fewer cables, 30 fps cap).
+
+### A7. Library and reference basis
+
+- **Design Library:**
+  - `05_INTERACTION/storytelling.md`: the light route is a scroll-revealed sequence with native, reversible scroll.
+  - `04_MOTION` principles: motion explains a relationship, namely light travelling to the home.
+  - `09_DESIGN_RECIPES/technical-authority.md`: product demonstration over adjectives.
+- **Sakhisizwe map:** the owner's project. The *principles* are adopted:
+  - one shared selection state across map, search and card;
+  - lit provinces;
+  - the selected node pings;
+  - a light traced around the border.
+  
+  The implementation is original, and no Sakhisizwe code, copy or assets are reused.
+- **Tapp DNA:** HUD telemetry overlays and alive backgrounds, used here with restraint.
+- **Comtec DNA:** precise drawn instruments and a named motion vocabulary.
+
+### A8. Gate
+
+`DESIGN_COMPLETE (v2)`, 2026-11-30, owner-directed.
+- **Invalidated:** IMAGERY, CONTENT, BUILD, QA and DEPLOY must be re-run for v2.
+- **Unchanged:** facts, prices and the honesty rules (concept bar, noindex, no submissions).
+
+---
+
+## Part B — v1 spec (architecture, logic and constraints retained)
+
 Consumes `INTAKE.md` and `RESEARCH.md` (`R§n` = research section). Written 2026-11-30.
 - **Brand:** elevate fibertime's existing identity (wordmark, shaka mark, navy/cyan/yellow, stripes). Do not rebrand.
 - **Quality bar and DNA:** Tapp and Comtec (§12).

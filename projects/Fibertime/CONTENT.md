@@ -503,3 +503,62 @@ Derived arithmetic only: the per-day figures in §3.2.
 - No form submits data.
 - Every consequential claim maps to an official source.
 - Lengths fit the D§3 section structure.
+
+---
+
+## v2 addendum (2026-11-30, follows DESIGN_SPEC Part A)
+
+All v1 copy, facts and rules stay in force unless changed here. New and changed strings:
+
+### Home hero
+- **Eyebrow:** `FIBRE-TO-THE-HOME · 43 TOWNSHIPS · FROM R5 A DAY` [V:S1,S3]
+- **H1:** `The future runs on light.` The second line is the brand promise, `Uncapped internet you control.` [V:S1]
+- **Lede:** `fibertime™ runs fibre — the internet carried by light — into township homes. World-class internet, paid by the day, on your terms.` ("world-class internet" is fibertime's own phrase [V:S1]. Fibre carrying data as light is a general technical fact.)
+- **Photo HUD:** `[ LIVE ]` · `KAYAMANDI → 43 TOWNSHIPS` [V:S2,S3]
+
+### Light route (Home §3; replaces the static sequence on Home only)
+- **Eyebrow:** `02 —— HOW FIBRE REACHES YOU`
+- **H2:** `From the world's internet to your phone. At the speed of light.`
+- **Stations** (illustrative; no network claims):
+  - `The internet` — `Data travels as light through fibre-optic cable.`
+  - `Your township` — `fibertime brings fibre into the community, street by street.` [V:S3]
+  - `Your home` — `A free router and UPS battery, installed at no cost.` [V:S3]
+  - `Your devices` — `One device or up to five, on @fibertime WiFi.` [V:S3]
+- **Caption:** `Illustration of how fibre works.`
+
+### Activation circuit (replaces the money model on Home)
+- **Title:** `Paid but not online? Close the circuit.`
+- **Nodes:** as in v1 §3.3 (Voucher, Balance, Product, Activate).
+- **Button:** `Activate` (pressed state: `Online`).
+- **States:**
+  - off: `Balance alone doesn't connect you.`
+  - on: `Product activated — you're online.`
+- **Note:** `A voucher on its own doesn't connect you. Activation does.` [V:S3]
+
+### Power-cut illustration (Home §4)
+- **Toggle:** `Simulate a power cut` / `Restore power`.
+- **Readouts:**
+  - power on: `GRID · ON` · `ROUTER · ONLINE`
+  - power cut: `GRID · OFF` · `UPS · UP TO 6H` · `ROUTER · ONLINE` [V:S3]
+- **Caption:** `Illustration. Keep the UPS plugged in so it stays charged.`
+
+### Mission band (new, Home, after the hero)
+- **H2:** `World-class technology. Built for the township.`
+- **Body:** `fibertime™ exists to bring uncapped fiber to every township, every day — the same kind of connection that powers the world's cities, priced by the day so everyone gets in.` [V:S2 mission and value "Everyone gets in"; "kind of connection" is general, with no performance claim]
+
+### Community map card (Home teaser + /coverage)
+- **Fields:**
+  - name;
+  - status `● LIVE · as published by fibertime`;
+  - `Province` (derived from the published pin);
+  - `Nearest major city` with an approximate distance (derived; for example `Cape Town · ≈ 25 km`);
+  - coordinates (HUD);
+  - `Fibre reaches streets in stages.`
+- **CTAs:** `Register on WhatsApp ↗` (v1 §5.2 message) and `How it works`.
+- **Derived-data note:** `Province and distance are worked out from the area pin fibertime publishes. A pin marks an area, not a street.`
+- **Conflicting pins (Booysen Park, Saulsville):** replace the province and city with `Location as published — unconfirmed`.
+- **Empty state:** `43 beacons, 43 townships. Tap one, or search by name.`
+- **Province chips:** `All` plus each province that has areas.
+- **Footer credit (added):** `Boundaries: geoBoundaries (CC BY 3.0 IGO).`
+
+Gate: `CONTENT_COMPLETE (v2)` — 2026-11-30.

@@ -109,3 +109,21 @@ Done in Build, in the private repo.
 - Optional roles are resolved (portraits: not used; community: `img-crew`).
 - Sources, licences, crops and optimisation targets are recorded.
 - The owner approved fibertime imagery use on 2026-11-30.
+
+---
+
+## v2 addendum (2026-11-30, follows DESIGN_SPEC Part A)
+
+No new photography. The v2 "light" layer is **generated**, so there are no stock assets and no new licences:
+
+| ID | Role | Source | Notes |
+|---|---|---|---|
+| `fx-fibre-field` | Hero background: fibre cables and light pulses | Canvas, drawn at runtime (original) | Paused off-screen; one static frame under reduced motion |
+| `fx-light-route` | Home §3 network diagram | Inline SVG (original) | Shows how fibre works in general; not fibertime's actual network |
+| `fx-circuit`, `fx-powercut` | Activation circuit; power-cut illustration | Inline SVG (original) | Labelled "illustration" |
+| `fx-grain` | Film grain on dark sections | Inline SVG `feTurbulence` data URI (original) | About 300 bytes |
+| `map-provinces` | Community map: 9 provinces | **geoBoundaries gbOpen ZAF ADM1** (OCHA ROSEA, Municipal Demarcation Board 2020), simplified, licence **CC BY 3.0 IGO** | **Attribution required:** footer credit "Boundaries: geoBoundaries (CC BY 3.0 IGO)". Replaces the Natural Earth outline. |
+
+The existing photographs (`img-hero`, `img-about`, `img-crew`, `img-team`) and their approvals are unchanged.
+
+Gate: `IMAGERY_COMPLETE (v2)` — 2026-11-30.
