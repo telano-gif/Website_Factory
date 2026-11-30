@@ -1,15 +1,15 @@
 PROJECT: Fibertime speculative redesign
-STAGE: RESEARCH
+STAGE: DESIGN
 STATE: IN_PROGRESS
-LAST_COMPLETED: INTAKE
-NEXT_STAGE: RESEARCH
+LAST_COMPLETED: RESEARCH
+NEXT_STAGE: DESIGN
 BLOCKERS: none
 UPDATED: 2026-11-30
 
 ## Checklist
 - [x] Reference URLs supplied (verified 2026-11-30)
 - [x] Intake completed (`INTAKE.md`, gate INTAKE_COMPLETE)
-- [ ] Research completed
+- [x] Research completed (`RESEARCH.md`, gate RESEARCH_COMPLETE)
 - [ ] Design completed
 - [ ] Imagery completed
 - [ ] Content completed
