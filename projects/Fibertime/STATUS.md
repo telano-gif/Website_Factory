@@ -1,8 +1,8 @@
 PROJECT: Fibertime speculative redesign
-STAGE: CONTENT
+STAGE: BUILD
 STATE: IN_PROGRESS
-LAST_COMPLETED: IMAGERY
-NEXT_STAGE: CONTENT
+LAST_COMPLETED: CONTENT
+NEXT_STAGE: BUILD
 BLOCKERS: none
 UPDATED: 2026-11-30
 
@@ -12,7 +12,7 @@ UPDATED: 2026-11-30
 - [x] Research completed (`RESEARCH.md`, gate RESEARCH_COMPLETE)
 - [x] Design completed (`DESIGN_SPEC.md`, gate DESIGN_COMPLETE)
 - [x] Imagery completed (`IMAGERY.md`, gate IMAGERY_COMPLETE)
-- [ ] Content completed
+- [x] Content completed (`CONTENT.md`, gate CONTENT_COMPLETE)
 - [ ] Build completed
 - [ ] QA complete
 - [ ] Deployment verified (only if approved)
@@ -22,5 +22,5 @@ UPDATED: 2026-11-30
 - Any public deployment is labelled an unofficial concept and set to noindex.
 - Studio credit name for the concept footer ("CapitalCraft", as in the Tapp/Comtec footers).
 - Name of the standalone build repository (proposed: `telano-gif/fibertime-concept`).
-- Approval to use fibertime's own published photos and logo in the concept (required before any public deployment; see IMAGERY.md).
+- APPROVED 2026-11-30: use of fibertime's own published photos and logo in the concept (IMAGERY.md).
 - Note: `Website_Factory` is a public repo. The Fibertime site code and fibertime assets go only to a private standalone repo.

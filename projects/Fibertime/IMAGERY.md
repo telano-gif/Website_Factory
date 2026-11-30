@@ -100,9 +100,7 @@ Done in Build, in the private repo.
 
 ## Open approval (owner)
 
-**Using fibertime's own photos and logo in the concept** (recommended):
-- Without approval, Build can still proceed locally and privately.
-- Approval is needed before any public deployment, or the Fallback applies.
+**Using fibertime's own photos and logo in the concept:** **APPROVED by the owner on 2026-11-30.** The storage boundary (decision 5) and the credit line still apply.
 
 ## Gate
 
@@ -110,4 +108,4 @@ Done in Build, in the private repo.
 - Every required role in DESIGN_SPEC §9 has a selected asset or a defined substitute.
 - Optional roles are resolved (portraits: not used; community: `img-crew`).
 - Sources, licences, crops and optimisation targets are recorded.
-- The only open item is the owner's approval, which gates **public deployment**, not Build.
+- The owner approved fibertime imagery use on 2026-11-30.
