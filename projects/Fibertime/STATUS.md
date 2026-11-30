@@ -1,8 +1,8 @@
 PROJECT: Fibertime speculative redesign
-STAGE: BUILD
+STAGE: QA
 STATE: IN_PROGRESS
-LAST_COMPLETED: CONTENT
-NEXT_STAGE: BUILD
+LAST_COMPLETED: BUILD
+NEXT_STAGE: QA
 BLOCKERS: none
 UPDATED: 2026-11-30
 
@@ -13,9 +13,15 @@ UPDATED: 2026-11-30
 - [x] Design completed (`DESIGN_SPEC.md`, gate DESIGN_COMPLETE)
 - [x] Imagery completed (`IMAGERY.md`, gate IMAGERY_COMPLETE)
 - [x] Content completed (`CONTENT.md`, gate CONTENT_COMPLETE)
-- [ ] Build completed
+- [x] Build completed (gate BUILD_COMPLETE; site repo below)
 - [ ] QA complete
 - [ ] Deployment verified (only if approved)
+
+## Build
+- Site repository (private): https://github.com/telano-gif/fibertime-concept (`main`, commit edb6e5f). Local: `~/Projects/fibertime-concept`.
+- Stack: Next.js 16 App Router, Tailwind v4, no other runtime dependencies. All routes static.
+- Checks: tsc, eslint and next build pass. Rendered inspection at 1440 and 390 on all routes.
+- Deviations and known limitations for QA: see the README "Build record" in the site repo. Main items: the JS budget is above the spec's 90 KB (framework floor about 116 KB), and LCP must be re-measured with Lighthouse.
 
 ## Open owner confirmations (non-blocking)
 - Brand approach: elevate the existing fibertime identity (logo/wordmark kept) rather than rebrand.
