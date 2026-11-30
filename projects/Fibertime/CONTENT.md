@@ -406,7 +406,7 @@ Each task has a title, a one-line summary, steps and a `Full answer on ask.fiber
 ### 6.3 Contact strip
 - H2 `Still stuck?`
 - Items:
-  - `WhatsApp` · `078 886 1090` · `Fastest for account and connection help.`
+  - `WhatsApp` · `078 886 1090` · `The main channel for account and connection help.` (QA: "Fastest" was an unsupported superlative)
   - `Email` · `support@fibertime.com`
   - `New areas` · `community@fibertime.com` [V:S1]
 
