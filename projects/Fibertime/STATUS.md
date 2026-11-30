@@ -3,7 +3,7 @@ STAGE: DEPLOY
 STATE: BLOCKED
 LAST_COMPLETED: QA
 NEXT_STAGE: DEPLOY
-BLOCKERS: owner approval required before deployment (and acceptance of QA U1, U2)
+BLOCKERS: owner review of preview; production release not yet approved (QA U1, U2 to accept)
 UPDATED: 2026-11-30
 
 ## Checklist
@@ -15,7 +15,7 @@ UPDATED: 2026-11-30
 - [x] Content completed (`CONTENT.md`, gate CONTENT_COMPLETE)
 - [x] Build completed (gate BUILD_COMPLETE; site repo below)
 - [x] QA complete (`QA.md`, gate QA_COMPLETE on site commit 703fb4d)
-- [ ] Deployment verified (only if approved)
+- [ ] Deployment verified (only if approved). Preview deployed 2026-11-30: https://fibertime-bmgu57i3u-capital-craft.vercel.app (see `DEPLOY.md`); production not deployed
 
 ## Build
 - Site repository (private): https://github.com/telano-gif/fibertime-concept (`main`, commit 703fb4d). Local: `~/Projects/fibertime-concept`.
