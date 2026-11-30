@@ -104,7 +104,7 @@ Fibre carries the internet as **light**. fibertime runs that light into homes th
      - the node pings;
      - an **info card** slides in with: name, status "Live", province, nearest major city with distance, coordinates (HUD), "fibre reaches streets in stages", and the WhatsApp register CTA.
    - Province chips filter the list.
-   - Province and city are **derived from fibertime's published pin**, and the card says so. Conflicting pins (Booysen Park, Saulsville) show "Location as published — unconfirmed" with no province.
+   - Province and city are **derived from fibertime's published pin**, and the card says so. The conflicting pin (Booysen Park) shows "Location as published — unconfirmed" with no province.
 8. **Ambient life**
    - A pointer **spotlight** on dark sections (desktop only).
    - **Magnetic** primary buttons with a glow.

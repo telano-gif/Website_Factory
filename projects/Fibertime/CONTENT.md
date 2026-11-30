@@ -556,7 +556,7 @@ All v1 copy, facts and rules stay in force unless changed here. New and changed 
   - `Fibre reaches streets in stages.`
 - **CTAs:** `Register on WhatsApp ↗` (v1 §5.2 message) and `How it works`.
 - **Derived-data note:** `Province and distance are worked out from the area pin fibertime publishes. A pin marks an area, not a street.`
-- **Conflicting pins (Booysen Park, Saulsville):** replace the province and city with `Location as published — unconfirmed`.
+- **Conflicting pin (Booysen Park, RESEARCH C6):** replace the province and city with `Location as published — unconfirmed`. Saulsville was checked and kept: only with its pin in North West do the pins reproduce fibertime's published "7 provinces".
 - **Empty state:** `43 beacons, 43 townships. Tap one, or search by name.`
 - **Province chips:** `All` plus each province that has areas.
 - **Footer credit (added):** `Boundaries: geoBoundaries (CC BY 3.0 IGO).`
