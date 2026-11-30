@@ -1,16 +1,14 @@
-# Status
-
-**Project:** Fibertime speculative redesign  
-**Current stage:** INTAKE  
-**Status:** IN_PROGRESS  
-**Last completed:** NONE  
-**Next stage:** INTAKE  
-**Blockers:** Add Tapp and Comtec deployment URLs to INTAKE.md  
-**Updated:** 2026-11-30
+PROJECT: Fibertime speculative redesign
+STAGE: RESEARCH
+STATE: IN_PROGRESS
+LAST_COMPLETED: INTAKE
+NEXT_STAGE: RESEARCH
+BLOCKERS: none
+UPDATED: 2026-11-30
 
 ## Checklist
-- [ ] Reference URLs supplied
-- [ ] Intake completed
+- [x] Reference URLs supplied (verified 2026-11-30)
+- [x] Intake completed (`INTAKE.md`, gate INTAKE_COMPLETE)
 - [ ] Research completed
 - [ ] Design completed
 - [ ] Imagery completed
@@ -18,3 +16,7 @@
 - [ ] Build completed
 - [ ] QA complete
 - [ ] Deployment verified (only if approved)
+
+## Open owner confirmations (non-blocking)
+- Brand approach: elevate the existing fibertime identity (logo/wordmark kept) rather than rebrand.
+- Any public deployment is labelled an unofficial concept and set to noindex.
